@@ -16,5 +16,5 @@
     <string name="status_label">Status</string>
     <string name="status_ready">Ready</string>
     <string name="no_script_preview">No script loaded</string>
-    <string name="disclaimer_short">Penetration testing only. Written authorization required.</string>
+    <string name="disclaimer_short">Educational purposes only. Authorized lab and penetration testing. Misuse may be illegal.</string>
 </resources>

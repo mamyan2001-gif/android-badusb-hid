@@ -1,6 +1,8 @@
-# Disclaimer — authorized penetration testing only
+# Disclaimer
 
-This software is provided **exclusively** for legitimate security work.
+> **Warning — educational purposes only.** This project is shared to teach USB HID attack surfaces, defensive controls, and authorized security assessment techniques in **controlled lab environments**. It is **not** intended for unauthorized access, harassment, or any illegal activity.
+
+This software is provided **exclusively** for legitimate security education and authorized penetration testing.
 
 ## Permitted use
 

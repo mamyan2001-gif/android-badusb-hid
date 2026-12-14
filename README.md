@@ -1,6 +1,8 @@
 # Android BadUSB HID Keyboard
 
-DuckyScript keystroke injection over USB HID from a rooted Android phone. For **authorized penetration testing** only — [DISCLAIMER.md](DISCLAIMER.md).
+DuckyScript keystroke injection over USB HID from a rooted Android phone.
+
+> **Warning:** **Educational purposes only.** Use only in labs you control or with explicit written authorization for penetration testing. Misuse may be illegal. [DISCLAIMER.md](DISCLAIMER.md)
 
 **Tested device:** [Xiaomi Poco F1](https://www.mi.com/global/product/poco-f1/) (rooted, USB gadget keyboard, cable to a Windows lab VM).
 
