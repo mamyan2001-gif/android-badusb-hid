@@ -1,0 +1,1 @@
+# Release minification disabled in build.gradle; rules placeholder for future release hardening.

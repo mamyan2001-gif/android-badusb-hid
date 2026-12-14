@@ -1,0 +1,9 @@
+REM Bundled benign PoC — safe for lab VMs.
+DELAY 2000
+GUI r
+DELAY 1200
+STRING notepad
+ENTER
+DELAY 1500
+STRING [LAB] Android USB HID keystroke injection — authorized test only
+ENTER

