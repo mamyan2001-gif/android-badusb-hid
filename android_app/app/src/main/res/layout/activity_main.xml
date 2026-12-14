@@ -94,7 +94,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Script Preview"
+                    android:text="@string/script_preview"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:textColor="#424242"
@@ -108,14 +108,14 @@
 
     <ScrollView
         android:layout_width="match_parent"
-                    android:layout_height="200dp"
+                    android:layout_height="120dp"
                     android:padding="16dp">
 
         <TextView
             android:id="@+id/tvScriptContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="No script loaded"
+            android:text="@string/no_script_preview"
             android:fontFamily="monospace"
             android:textSize="12sp"
                         android:textColor="#212121" />
@@ -142,7 +142,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Execution Progress"
+                    android:text="@string/execution_progress"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:textColor="#424242"
@@ -218,7 +218,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Status"
+                    android:text="@string/status_label"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:textColor="#424242"
@@ -234,7 +234,7 @@
         android:id="@+id/tvStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Ready"
+        android:text="@string/status_ready"
                     android:textSize="14sp"
                     android:padding="16dp"
                     android:textColor="#424242"

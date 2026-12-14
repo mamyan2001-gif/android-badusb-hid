@@ -26,11 +26,4 @@ Unauthorized access is illegal in most jurisdictions (e.g. CFAA in the United St
 
 The authors and contributors provide this software **as-is**, with **no warranty** and **no liability** for misuse, damage, or legal consequences arising from your use.
 
-## Safe usage practices
-
-- Start with **`examples/ducky/benign/notepad_poc.txt`** on an isolated VM you control.
-- Keep engagement-specific payloads in a **private** location — not in public git.
-- Document chains in your **assessment report**, not in open repositories.
-- Debrief blue teams on mitigations (USB policy, PowerShell controls, physical security).
-
-If you do not agree with these terms, **do not download, build, or use** this software.
+If you do not agree with these terms, do not use this software.

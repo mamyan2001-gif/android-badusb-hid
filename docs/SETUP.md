@@ -1,64 +1,48 @@
-# Device setup
+# Setup reference
 
-## 1. Root and SELinux
+Primary validation: **Xiaomi Poco F1**, rooted, USB HID gadget enabled, Windows target in a lab.
 
-The injector writes raw HID reports to `/dev/hidg0`. That requires:
+## Poco F1 notes
 
-- Working `su` (Magisk recommended)
-- SELinux **Permissive** during tests, or a policy that allows the app/root to write `hidg`
+- Custom ROM + Magisk is a common stack; exact ROM varies by operator.
+- USB OTG to the target is required; the phone presents as a USB keyboard.
+- Confirm gadget before each session: `su -c 'ls -l /dev/hidg0'`.
 
-The app runs `getenforce` and attempts `setenforce 0` when status is `Enforcing`. If that fails, set permissive manually before an engagement:
+## Root and SELinux
+
+The app writes HID reports to `/dev/hidg0` as root. If SELinux is Enforcing and writes fail, the app tries `setenforce 0`; you can set it manually:
 
 ```bash
 adb shell su -c setenforce 0
 ```
 
-Revert when finished:
+Restore when done: `adb shell su -c setenforce 1`.
+
+## USB gadget keyboard
+
+Use USB Gadget Tool or your ROM’s equivalent. Without `/dev/hidg0`, the PC never receives keystrokes.
+
+## Session flow
+
+1. Enable gadget on phone.
+2. Load script in app → **Run Script**.
+3. Connect USB to target PC → grant root → countdown → execution.
+4. Optional: screen may turn off during run (wake lock keeps the process alive on the Poco F1 test device).
+
+## Logs
+
+`Android/data/com.badusb.hidkeyboard/files/logs/badusb_*.log`
 
 ```bash
-adb shell su -c setenforce 1
+adb pull /sdcard/Android/data/com.badusb.hidkeyboard/files/logs/
 ```
 
-## 2. USB gadget keyboard
+Logcat tags: `BadUSB`, `KeyInjector`.
 
-You need a HID keyboard function bound to a configfs gadget. Common options:
+## Developer build
 
-- **USB Gadget Tool** (Play Store / GitHub) — user-friendly profiles
-- Manual `configfs` scripts on custom ROMs
-
-Verify from root shell on the phone **before** connecting to the target PC:
+JDK 17+, `sdk.dir` in `android_app/local.properties` if needed:
 
 ```bash
-ls -l /dev/hidg0
+cd android_app && ./gradlew assembleDebug
 ```
-
-If the node is missing, the PC will not see a keyboard and injection will fail.
-
-## 3. OTG cabling
-
-1. Configure gadget on the phone.
-2. Open the BadUSB app and load a script.
-3. Tap **Run Script** and wait in ready mode.
-4. Connect USB to the **target host** (phone acts as USB device).
-5. Grant root if prompted; watch the countdown in logcat if the screen is off.
-
-## 4. Build toolchain
-
-- JDK 17+
-- Android SDK (platform 34)
-- `ANDROID_HOME` or `local.properties` with `sdk.dir=...`
-
-```bash
-cd android_app
-./gradlew assembleDebug
-```
-
-## 5. Common failures
-
-| Symptom | Likely cause |
-|---------|----------------|
-| Timeout waiting for PC | No OTG data connection; gadget not enabled |
-| Permission denied on write | SELinux enforcing; fix policy or permissive |
-| Keys stuck on target | Tap **Stop**; app sends release reports on stop/destroy |
-| Garbled typing | Host locale/layout mismatch; adjust delays in script |
-| Script stops when screen locks | Ensure wake lock granted; avoid revoking root mid-run |

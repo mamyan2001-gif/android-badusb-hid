@@ -2,14 +2,19 @@
 <resources>
     <string name="app_name">BadUSB HID Keyboard</string>
     <string name="app_tagline">Authorized USB HID assessments</string>
-    <string name="disclaimer_short">Penetration testing only. Use only with written authorization on systems in scope. Misuse may be illegal.</string>
     <string name="load_script">Load Script</string>
     <string name="run_script">Run Script</string>
     <string name="stop_script">Stop Script</string>
     <string name="script_loaded">Script loaded: %1$s</string>
-    <string name="script_running">Running script...</string>
-    <string name="script_complete">Script completed!</string>
+    <string name="script_running">Running script…</string>
+    <string name="script_complete">Script completed</string>
     <string name="script_error">Error: %1$s</string>
     <string name="no_script">No script loaded</string>
     <string name="select_file">Select script file</string>
+    <string name="script_preview">Script</string>
+    <string name="execution_progress">Progress</string>
+    <string name="status_label">Status</string>
+    <string name="status_ready">Ready</string>
+    <string name="no_script_preview">No script loaded</string>
+    <string name="disclaimer_short">Penetration testing only. Written authorization required.</string>
 </resources>

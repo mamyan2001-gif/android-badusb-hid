@@ -178,14 +178,14 @@ class MainActivity : AppCompatActivity() {
         // Turn off screen for stealth mode (script continues in background)
         turnOffScreenForStealth()
         
-        updateStatus("⏳ READY MODE: Waiting for PC connection...")
-        Toast.makeText(this, "Ready! Connect to PC now...", Toast.LENGTH_LONG).show()
+        updateStatus("Waiting for USB connection to target PC…")
+        Toast.makeText(this, "Connect USB to target PC", Toast.LENGTH_LONG).show()
         
         // Use executionScope instead of lifecycleScope - continues even when screen locks
         executionScope.launch {
             try {
                 // Wait for USB connection
-                updateStatus("⏳ READY MODE: Plug phone into target PC...")
+                updateStatus("Connect USB cable to target PC")
                 
                 var deviceFound = false
                 var attempts = 0
@@ -205,9 +205,9 @@ class MainActivity : AppCompatActivity() {
                         delay(1000) // Check every second
                         if (attempts % 5 == 0) {
                             // Every 5 seconds, remind user to connect to PC
-                            updateStatus("⏳ READY MODE: Connect USB cable to PC... (${attempts}s)")
+                            updateStatus("Waiting for USB (${attempts}s)")
                         } else {
-                            updateStatus("⏳ READY MODE: Waiting for PC connection... (${attempts}s)")
+                            updateStatus("Waiting for USB (${attempts}s)")
                         }
                     } else {
                         Log.d("BadUSB", "✓ Device found and verified connected to PC!")
@@ -216,8 +216,8 @@ class MainActivity : AppCompatActivity() {
                 
                 if (!deviceFound) {
                     withContext(Dispatchers.Main) {
-                        Toast.makeText(this@MainActivity, "❌ Timeout: No PC connected", Toast.LENGTH_LONG).show()
-                        updateStatus("❌ Ready mode timeout - no connection")
+                        Toast.makeText(this@MainActivity, "No PC detected", Toast.LENGTH_LONG).show()
+                        updateStatus("Timed out waiting for USB connection")
                         cardProgress.visibility = View.GONE
                     }
                     btnRunScript.isEnabled = true
@@ -227,19 +227,19 @@ class MainActivity : AppCompatActivity() {
                 }
                 
                 // PC CONNECTED! Start countdown
-                updateStatus("✅ PC CONNECTED! Starting in...")
+                updateStatus("Target connected. Starting in…")
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, "✅ PC Connected! Starting...", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, "Target connected", Toast.LENGTH_SHORT).show()
                 }
                 
                 for (countdown in 5 downTo 1) {
-                    updateStatus("✅ PC CONNECTED! Starting in $countdown...")
+                    updateStatus("Starting in $countdown")
                     delay(1000)
                 }
                 
                 // START EXECUTION
                 isRunning = true
-                updateStatus("🚀 EXECUTING SCRIPT...")
+                updateStatus(getString(R.string.script_running))
                 
                 // Execute commands with timeout protection
                 withTimeoutOrNull(300000) { // 5 minute timeout
@@ -247,21 +247,21 @@ class MainActivity : AppCompatActivity() {
                 }
                 
                 if (isRunning) {
-                    updateStatus("✅ Script completed successfully!")
+                    updateStatus(getString(R.string.script_complete))
                     withContext(Dispatchers.Main) {
-                        Toast.makeText(this@MainActivity, "✅ Script completed!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.script_complete), Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
-                updateStatus("❌ Error: ${e.message}")
+                updateStatus(getString(R.string.script_error, e.message ?: "unknown"))
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, "❌ Error: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, getString(R.string.script_error, e.message ?: "unknown"), Toast.LENGTH_LONG).show()
                 }
                 Log.e("BadUSB", "Script execution error", e)
             } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
-                updateStatus("❌ Script timeout (5 minutes)")
+                updateStatus("Script timed out (5 min)")
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, "❌ Script timed out", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, "Script timed out", Toast.LENGTH_LONG).show()
                 }
             } finally {
                 // Turn screen back on when script completes
@@ -310,7 +310,7 @@ class MainActivity : AppCompatActivity() {
         var i = 0
         while (i < commands.size) {
             if (!isRunning) {
-                updateStatus("⏹ Script stopped by user")
+                updateStatus("Stopped")
                 break
             }
             
@@ -323,7 +323,7 @@ class MainActivity : AppCompatActivity() {
                 if (currentTime - lastUpdateTime > 100 || commandIndex == 1 || commandIndex == commands.size) {
                     withContext(Dispatchers.Main) {
                         updateProgress(commandIndex, commands.size)
-                        updateStatus("⚡ Command $commandIndex/${commands.size}: ${getCommandDescription(command)}")
+                        updateStatus("Command $commandIndex/${commands.size}: ${getCommandDescription(command)}")
                     }
                     lastUpdateTime = currentTime
                 }
@@ -355,7 +355,7 @@ class MainActivity : AppCompatActivity() {
                         if (success == null) {
                             errorCount++
                             Log.w("BadUSB", "Command $commandIndex (Windows+$key) timed out")
-                            updateStatus("⚠ Command $commandIndex timed out, continuing...")
+                            updateStatus("Command $commandIndex timed out")
                             if (errorCount >= maxErrors) {
                                 throw Exception("Too many timeouts ($maxErrors). Script may not be working correctly.")
                             }
@@ -429,7 +429,7 @@ class MainActivity : AppCompatActivity() {
                     // Command timed out
                     errorCount++
                     Log.w("BadUSB", "Command $commandIndex timed out")
-                    updateStatus("⚠ Command $commandIndex timed out, continuing...")
+                    updateStatus("Command $commandIndex timed out")
                     
                     if (errorCount >= maxErrors) {
                         throw Exception("Too many timeouts ($maxErrors). Script may not be working correctly.")
@@ -443,7 +443,7 @@ class MainActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 errorCount++
                 Log.e("BadUSB", "Error executing command $commandIndex: ${e.message}", e)
-                updateStatus("❌ Error at command $commandIndex: ${e.message}")
+                updateStatus("Error at command $commandIndex: ${e.message}")
                 
                 // If too many errors, stop execution
                 if (errorCount >= maxErrors) {
@@ -459,10 +459,10 @@ class MainActivity : AppCompatActivity() {
         // Show final status
         withContext(Dispatchers.Main) {
             if (errorCount > 0 && errorCount < maxErrors) {
-                updateStatus("⚠ Script completed with $errorCount warnings")
-                Toast.makeText(this@MainActivity, "⚠ Completed with warnings", Toast.LENGTH_SHORT).show()
+                updateStatus("Completed with $errorCount warnings")
+                Toast.makeText(this@MainActivity, "Completed with warnings", Toast.LENGTH_SHORT).show()
             } else if (errorCount == 0) {
-                updateStatus("✅ All $commandIndex commands executed successfully!")
+                updateStatus("Finished $commandIndex commands")
             }
             updateProgress(commands.size, commands.size)
         }
@@ -470,7 +470,7 @@ class MainActivity : AppCompatActivity() {
     
     private fun stopScript() {
         isRunning = false
-        updateStatus("⏹ Stopping script and releasing keys...")
+        updateStatus("Stopping…")
         
         // Release wake lock
         if (wakeLock?.isHeld == true) {
@@ -487,14 +487,14 @@ class MainActivity : AppCompatActivity() {
                 delay(50)
                 keyInjector.releaseAllKeys()
                 withContext(Dispatchers.Main) {
-                    updateStatus("⏹ Script stopped - all keys released")
+                    updateStatus("Stopped")
                     Toast.makeText(this@MainActivity, "Script stopped", Toast.LENGTH_SHORT).show()
                     cardProgress.visibility = View.GONE
                 }
                 Log.d("BadUSB", "Released all keys after stop (sent twice)")
             } catch (e: Exception) {
                 Log.e("BadUSB", "Error releasing keys: ${e.message}")
-                updateStatus("⏹ Script stopped")
+                updateStatus("Stopped")
             }
         }
         
