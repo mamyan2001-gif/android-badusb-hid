@@ -136,3 +136,7 @@ Bug fixes and parser compatibility improvements are welcome. Do not open PRs tha
 ## Author note
 
 This repository is suitable for a **public security portfolio**: it shows practical USB attack-surface knowledge, Android systems programming (root, gadget, wake locks), and assessment discipline (templates, disclaimers, benign PoCs). Pair the README with your bio, certs (e.g. OSCP, CRTO), and write-ups of **authorized** engagements where you validated or improved these controls.
+
+---
+
+**Legal:** [DISCLAIMER.md](DISCLAIMER.md) · [SECURITY.md](SECURITY.md) — penetration testing and lab use only.
